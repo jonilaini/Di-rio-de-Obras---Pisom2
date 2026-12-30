@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#121f86">
+<title>Diário de Obras</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:#f2f3f8;color:#222;padding-bottom:90px}
+header{background:#fff;padding:12px;text-align:center;border-bottom:3px solid #183bfb}
+header img{width:200px;max-width:70%}header div{font-weight:700;color:#121f86}
+main{max-width:640px;margin:auto;padding:8px}
+section{background:#fff;border:1px solid #bbb;border-radius:8px;margin-bottom:10px;overflow:hidden}
+h2{margin:0;background:#ebeeff;font-size:16px;padding:8px 10px;border-left:5px solid #183bfb;color:#121f86}
+.c{padding:10px}label{display:block;font-size:13px;font-weight:600;margin:8px 0 3px}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #999;border-radius:6px;background:#fff}
+textarea{min-height:72px}
+button,.btn{font:inherit;padding:10px 14px;border:1px solid #121f86;border-radius:6px;background:#fff;color:#121f86;cursor:pointer;display:inline-block;margin:6px 4px 0 0}
+.item{border:1px solid #ccc;border-radius:6px;padding:8px;margin-bottom:8px}
+.del{border-color:#a22;color:#a22;font-size:14px;padding:6px 10px}
+.tempo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tempo button{margin:0;padding:8px 2px;font-size:11px}.tempo button b{display:block;font-size:24px}
+button.on{background:#121f86;color:#fff}
+.team{display:grid;grid-template-columns:1fr 90px;gap:6px;align-items:center}
+.item img{width:100%;border-radius:4px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #999;padding:10px;text-align:center}
+summary{cursor:pointer;font-weight:600;margin-top:10px}
+footer button{background:#121f86;color:#fff;width:100%;max-width:620px;margin:0;font-weight:700;padding:14px}
+footer small{display:block;color:#555;margin-top:4px}
+</style></head><body>
+<header><img id="logo" alt="PISOM Construções"><div>Diário de Obra</div></header>
+<main>
+<section><h2>Obra e data</h2><div class="c"><label for="obra">Obra</label><select id="obra"></select><button id="nova">+ Nova obra</button><button id="renomear">Renomear</button><details><summary>Dados da obra (preencha uma vez)</summary><label>Contratante<input data-o="contratante"></label><label>Local<input data-o="local"></label><label>Fiscalização<input data-o="fiscal"></label><label>Nº do contrato<input data-o="contrato"></label><label>Início da obra<input type="date" data-o="inicio"></label><label>Prazo contratual (dias)<input type="number" min="0" data-o="prazo"></label><label>Dados da PISOM no cabeçalho (CNPJ, endereço)<input data-o="empresa"></label></details><label for="data">Data</label><input type="date" id="data"><div id="semana"></div></div></section>
+<div id="form">
+<section><h2>Identificação do diário</h2><div class="c"><label>RDO Nº<input type="number" min="1" data-k="numero"></label></div></section>
+<section><h2>Condições climáticas</h2><div class="c"><label>Manhã</label><div class="tempo" id="manha"></div><select data-k="condManha" aria-label="Condição da manhã"><option>Praticável</option><option>Impraticável</option></select><label>Tarde</label><div class="tempo" id="tarde"></div><select data-k="condTarde" aria-label="Condição da tarde"><option>Praticável</option><option>Impraticável</option></select></div></section>
+<section><h2>Atividades executadas</h2><div class="c"><div id="atividades"></div><button data-add="atividades">+ Atividade</button><label>Resumo dos serviços do dia<textarea data-k="resumo"></textarea></label></div></section>
+<section><h2>Ocorrências e observações</h2><div class="c"><div id="ocorrencias"></div><button data-add="ocorrencias">+ Ocorrência</button><label>Observações gerais<textarea data-k="observacoes"></textarea></label></div></section>
+<section><h2>Fotos</h2><div class="c"><div id="fotos"></div>
+<label class="btn">📷 Tirar foto<input type="file" accept="image/*" capture="environment" hidden class="pick"></label>
+<label class="btn">🖼 Galeria<input type="file" accept="image/*" multiple hidden class="pick"></label></div></section>
+<section><h2>Equipe envolvida</h2><div class="c"><div class="team" id="equipe"></div><p>Total: <b id="total">0</b></p>
+<button id="addfunc">+ Outra profissão</button><button id="copiar">Copiar equipe do diário anterior</button></div></section>
+<section><h2>Equipamentos na obra</h2><div class="c"><div id="equipamentos"></div><button data-add="equipamentos">+ Equipamento</button></div></section>
+<section><h2>Entradas e saídas (materiais e equipamentos)</h2><div class="c"><div id="movimentos"></div><button data-add="movimentos">+ Lançamento</button></div></section>
+<section><h2>Visitas e fiscalização</h2><div class="c"><div id="visitas"></div><button data-add="visitas">+ Visita</button></div></section>
+<section><h2>Assinaturas (nomes opcionais)</h2><div class="c"><label>Responsável técnico<input data-k="assRT"></label><label>Fiscalização<input data-k="assFiscal"></label><label>Contratante<input data-k="assContratante"></label></div></section>
+</div>
+<section><h2>Diários salvos e cópia de segurança</h2><div class="c"><div id="historico"></div>
+<button id="exportar">Exportar cópia de segurança</button><label class="btn">Restaurar cópia<input type="file" id="importar" accept=".json" hidden></label></div></section>
+</main>
+<footer><button id="salvar">🖨 Salvar diário em PDF</button><small id="status"></small></footer>
+<script src="jspdf.js"></script><script src="logo.js"></script><script src="pdf.js"></script><script src="app.js"></script>
+</body></html>
